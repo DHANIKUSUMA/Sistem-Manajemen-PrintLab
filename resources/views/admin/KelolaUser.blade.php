@@ -48,6 +48,25 @@
           </div>
         @endif
 
+        <!-- TAMBAH AKUN ADMIN -->
+        <div class="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+          <h3 class="font-bold text-slate-800 text-sm mb-4">Tambah Akun Admin</h3>
+          @if($errors->any())
+            <div class="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
+              {{ $errors->first() }}
+            </div>
+          @endif
+          <form action="{{ route('superadmin.kelola-user.store') }}" method="POST" class="grid sm:grid-cols-4 gap-3">
+            @csrf
+            <input type="text" name="name" required placeholder="Nama Admin" class="text-sm px-3.5 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-600">
+            <input type="email" name="email" required placeholder="Email Admin" class="text-sm px-3.5 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-600">
+            <input type="password" name="password" required minlength="6" placeholder="Password (min. 6)" class="text-sm px-3.5 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-600">
+            <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-lg px-4 py-2 transition">
+              + Tambah Admin
+            </button>
+          </form>
+        </div>
+
         <!-- TABLE USER -->
         <div class="bg-white rounded-xl border border-slate-100 overflow-hidden shadow-sm">
           <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
@@ -77,10 +96,10 @@
                     </td>
                     <td class="px-5 py-3.5 text-slate-500">{{ $user->email }}</td>
                     <td class="px-5 py-3.5">
-                      @if($user->role === 'admin')
-                        <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2.5 py-1 rounded-full">Admin</span>
+                      @if($user->role === 'superadmin')
+                        <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2.5 py-1 rounded-full">SuperAdmin</span>
                       @else
-                        <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-full">Pengguna</span>
+                        <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-full">Admin</span>
                       @endif
                     </td>
                     <td class="px-5 py-3.5">
@@ -92,9 +111,9 @@
                     </td>
                     <td class="px-5 py-3.5">
                       <div class="flex items-center justify-center gap-2">
-                        @if($user->role !== 'admin')
+                        @if($user->role !== 'superadmin')
                           @if($status === 'aktif')
-                            <form action="{{ route('admin.kelola-user.update-status') }}" method="POST">
+                            <form action="{{ route('superadmin.kelola-user.update-status') }}" method="POST">
                               @csrf
                               <input type="hidden" name="id_user" value="{{ $user->id_user }}">
                               <input type="hidden" name="status" value="nonaktif">
@@ -103,7 +122,7 @@
                               </button>
                             </form>
                           @else
-                            <form action="{{ route('admin.kelola-user.update-status') }}" method="POST">
+                            <form action="{{ route('superadmin.kelola-user.update-status') }}" method="POST">
                               @csrf
                               <input type="hidden" name="id_user" value="{{ $user->id_user }}">
                               <input type="hidden" name="status" value="aktif">

@@ -28,11 +28,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        if ($request->user()->role === 'admin') {
-            return redirect()->intended(route('admin.dashboard', absolute: false));
+        if ($request->user()->role === 'superadmin') {
+            return redirect()->intended(route('superadmin.dashboard', absolute: false));
         }
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        if ($request->user()->role === 'admin') {
+            return redirect()->intended(route('admin.verifikasi', absolute: false));
+        }
+
+        return redirect()->intended(route('pesanan.history', absolute: false));
     }
 
     /**

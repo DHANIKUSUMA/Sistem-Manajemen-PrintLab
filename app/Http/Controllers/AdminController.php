@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\JenisKertas;
 use App\Models\Pesanan;
 use App\Models\Pengeluaran;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
@@ -37,18 +41,19 @@ class AdminController extends Controller
     }
         public function KelolaPesanan(Request $request)
     {
-        $query = Pesanan::with(['user', 'jenisKertas']);
+        $query = Pesanan::with(['user', 'admin', 'jenisKertas']);
 
         // 1. Filter Status (jika ada yang dipilih)
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
-        // 2. Fitur Pencarian (Kode Order atau Nama Pemesan)
+        // 2. Fitur Pencarian (Kode Order, Nama Pemesan, atau Nama User)
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
                 $q->where('kode_order', 'like', "%{$search}%")
+                  ->orWhere('nama_pemesan', 'like', "%{$search}%")
                   ->orWhereHas('user', function($u) use ($search) {
                       $u->where('name', 'like', "%{$search}%");
                   });
@@ -66,6 +71,7 @@ class AdminController extends Controller
     {
         $pesanan = Pesanan::with(['user', 'jenisKertas'])
             ->where('status', 'menunggu')
+            ->where('metode_pembayaran', 'cash')
             ->latest()
             ->paginate(10);
 
@@ -99,6 +105,7 @@ class AdminController extends Controller
 
         if ($pesanan) {
             $pesanan->status = $request->status;
+            $pesanan->id_admin = Auth::id();
             $pesanan->save();
 
             // Beri notifikasi
@@ -109,9 +116,67 @@ class AdminController extends Controller
     }
 
     public function KelolaUser()
-    {   
-        $users = User::all();
+    {
+        $users = User::orderByRaw("CASE WHEN role = 'superadmin' THEN 0 ELSE 1 END")->latest()->get();
         return view('admin.KelolaUser', compact('users'));
+    }
+
+    public function storeUser(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:6',
+        ]);
+
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => 'admin',
+            'status' => 'aktif',
+        ]);
+
+        return back()->with('success', 'Akun Admin baru berhasil ditambahkan!');
+    }
+
+    public function createManualOrder()
+    {
+        $jenisKertas = JenisKertas::all();
+        $recentManual = Pesanan::with('jenisKertas')
+            ->where('id_admin', Auth::id())
+            ->latest()
+            ->take(10)
+            ->get();
+
+        return view('admin.CatatPesanan', compact('jenisKertas', 'recentManual'));
+    }
+
+    public function storeManualOrder(Request $request)
+    {
+        $request->validate([
+            'nama_pemesan' => 'required|string|max:100',
+            'id_jenis_kertas' => 'required|exists:jenis_kertas,id_jenis_kertas',
+            'jumlah_lembar' => 'required|integer|min:1',
+            'metode_pembayaran' => 'required|in:cash,cashless',
+        ]);
+
+        $kertas = JenisKertas::findOrFail($request->id_jenis_kertas);
+        $totalBiaya = $request->jumlah_lembar * $kertas->harga;
+
+        $pesanan = Pesanan::create([
+            'id_user' => null,
+            'id_admin' => Auth::id(),
+            'nama_pemesan' => $request->nama_pemesan,
+            'id_jenis_kertas' => $request->id_jenis_kertas,
+            'jumlah_lembar' => $request->jumlah_lembar,
+            'total_biaya' => $totalBiaya,
+            'status' => 'disetujui',
+            'metode_pembayaran' => $request->metode_pembayaran,
+            'kode_order' => 'ORD-' . strtoupper(Str::random(6)),
+        ]);
+
+        return back()->with('success', 'Pesanan manual ' . $pesanan->kode_order . ' atas nama ' . $pesanan->nama_pemesan . ' berhasil dicatat!');
     }
     public function updateStatusUser(Request $request)
     {

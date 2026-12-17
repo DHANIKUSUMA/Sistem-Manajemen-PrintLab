@@ -247,7 +247,7 @@
 
     <!-- ACTION BAR DI ATAS (HIDDEN SAAT PRINT) -->
     <div class="no-print">
-        <a href="{{ route('admin.laporan', request()->query()) }}" class="btn btn-secondary">
+        <a href="{{ route('superadmin.laporan', request()->query()) }}" class="btn btn-secondary">
             &larr; Kembali ke Panel Laporan
         </a>
         <div>
