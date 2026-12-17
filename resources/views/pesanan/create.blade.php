@@ -3,29 +3,32 @@
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
 
-      <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
+      <a href="{{ auth()->check() ? route('dashboard') : route('pesanan.create') }}" class="flex items-center gap-2.5">
         <x-application-logo class="w-9 h-9 object-contain shrink-0" />
         <span class="text-lg font-bold text-slate-800 tracking-tight hidden xs:inline">PrintLab</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-1">
-        <a href="{{ route('dashboard') }}" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition">Dashboard</a>
-        <a href="{{ route('pesanan.create') }}" class="px-4 py-2 rounded-lg text-sm font-semibold text-brand-700 bg-brand-50">Buat Pesanan</a>
-      </nav>
-
+      
       <div class="flex items-center gap-3">
-        <span class="hidden sm:inline text-sm text-slate-500">Halo, <span class="font-semibold text-slate-800">{{ Auth::user()->name }}</span></span>
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="text-sm font-semibold text-slate-500 hover:text-red-600 transition px-3 py-2 rounded-lg hover:bg-red-50">
-                Keluar
-            </button>
-        </form>
+        @auth
+          <span class="hidden sm:inline text-sm text-slate-500">Halo, <span class="font-semibold text-slate-800">{{ Auth::user()->name }}</span></span>
+          <form action="{{ route('logout') }}" method="POST">
+              @csrf
+              <button type="submit" class="text-sm font-semibold text-slate-500 hover:text-red-600 transition px-3 py-2 rounded-lg hover:bg-red-50">
+                  Keluar
+              </button>
+          </form>
+        @else
+          <a href="{{ route('pesanan.history') }}" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition px-3 py-2 rounded-lg hover:bg-brand-50">
+              History
+          </a>
+        @endauth
       </div>
     </div>
 
     <nav class="md:hidden flex border-t border-slate-100">
-      <a href="{{ route('dashboard') }}" class="flex-1 text-center py-3 text-sm font-semibold text-slate-500 border-b-2 border-transparent">Dashboard</a>
+      @auth
+        <a href="{{ route('dashboard') }}" class="flex-1 text-center py-3 text-sm font-semibold text-slate-500 border-b-2 border-transparent">Dashboard</a>
+      @endauth
       <a href="{{ route('pesanan.create') }}" class="flex-1 text-center py-3 text-sm font-semibold text-brand-700 border-b-2 border-brand-600">Buat Pesanan</a>
     </nav>
   </header>
@@ -36,7 +39,39 @@
 
       <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-7">Buat Pesanan</h2>
 
+      @if (session('success'))
+        <div class="mb-6 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800 font-medium">
+          {{ session('success') }}
+        </div>
+      @endif
+
+      @if ($errors->any())
+        <div class="mb-6 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+          <ul class="list-disc list-inside space-y-1">
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
+
       <form action="{{ route('pesanan.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        @csrf
+
+        <div>
+          <label for="nama_pemesan" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+            Atas Nama
+          </label>
+          <input
+            type="text"
+            id="nama_pemesan"
+            name="nama_pemesan"
+            value="{{ old('nama_pemesan', Auth::user()->name ?? '') }}"
+            required
+            placeholder="Contoh: Budi Santoso"
+            class="w-full border-[1.5px] border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 bg-slate-50 placeholder:text-slate-400 outline-none transition focus:border-brand-600 focus:bg-white focus:ring-4 focus:ring-brand-600/10"
+          >
+        </div>
 
         <div>
           <label for="jumlah_lembar" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
@@ -94,17 +129,17 @@
           </label>
           <div class="space-y-2.5">
             <label class="flex items-center gap-2.5 border-[1.5px] border-slate-200 rounded-xl px-4 py-3 cursor-pointer transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
-              <input type="radio" name="metode_pembayaran" value="cash" checked class="accent-brand-600 w-4 h-4">
-              <span class="text-sm font-medium text-slate-800">Cash</span>
+              <input type="radio" name="metode_pembayaran" value="cash" checked onchange="toggleBukti()" class="accent-brand-600 w-4 h-4">
+              <span class="text-sm font-medium text-slate-800">Cash (Perlu Persetujuan Admin)</span>
             </label>
             <label class="flex items-center gap-2.5 border-[1.5px] border-slate-200 rounded-xl px-4 py-3 cursor-pointer transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
-              <input type="radio" name="metode_pembayaran" value="cashless" class="accent-brand-600 w-4 h-4">
-              <span class="text-sm font-medium text-slate-800">Cashless (QRIS / Transfer)</span>
+              <input type="radio" name="metode_pembayaran" value="cashless" onchange="toggleBukti()" class="accent-brand-600 w-4 h-4">
+              <span class="text-sm font-medium text-slate-800">Cashless (Midtrans - Otomatis Disetujui)</span>
             </label>
           </div>
         </div>
 
-        <div>
+        <div id="bukti-wrapper">
           <label for="bukti" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
             Upload Bukti Pembayaran
           </label>
@@ -147,8 +182,24 @@
       document.getElementById('total_biaya').innerText = 'Rp' + total.toLocaleString('id-ID');
     }
 
+    function toggleBukti() {
+      const metode = document.querySelector('input[name="metode_pembayaran"]:checked')?.value;
+      const wrapper = document.getElementById('bukti-wrapper');
+      const input = document.getElementById('bukti');
+      if (metode === 'cashless') {
+        wrapper.classList.add('hidden');
+        input.required = false;
+      } else {
+        wrapper.classList.remove('hidden');
+        input.required = true;
+      }
+    }
+
     // Jalankan sekali saat halaman pertama kali dimuat
-    document.addEventListener('DOMContentLoaded', hitungTotal);
+    document.addEventListener('DOMContentLoaded', function () {
+      hitungTotal();
+      toggleBukti();
+    });
   </script>
 </body>
 </html>

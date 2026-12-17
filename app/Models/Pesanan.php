@@ -14,6 +14,8 @@ class Pesanan extends Model
 
     protected $fillable = [
         'id_user',
+        'guest_token',
+        'nama_pemesan',
         'id_jenis_kertas',
         'jumlah_lembar',
         'total_biaya',
@@ -21,6 +23,7 @@ class Pesanan extends Model
         'metode_pembayaran',
         'bukti_pembayaran',
         'kode_order',
+        'snap_token',
     ];
 
     // Relasi: Pesanan milik satu user

@@ -41,7 +41,5 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // 4. Cetak 5 User Dummy dan 20 Pesanan Dummy Otomatis
-        User::factory(5)->create();
-        Pesanan::factory(20)->create();
     }
 }

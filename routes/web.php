@@ -17,8 +17,16 @@ Route::get('/', function () {
         }
         return redirect()->route('dashboard');
     }
-    return view('auth.login');
+    return redirect()->route('pesanan.history');
 });
+
+Route::get('/pesanan', fn () => redirect()->route('pesanan.create'));
+Route::get('/pesanan/create', [PesananController::class, 'create'])->name('pesanan.create');
+Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
+Route::get('/pesanan/struk/{kode_order}', [PesananController::class, 'struk'])->name('pesanan.struk');
+Route::get('/pesanan/bayar/{kode_order}', [PesananController::class, 'pay'])->name('pesanan.pay');
+Route::post('/pesanan/midtrans/verify/{kode_order}', [PesananController::class, 'verifyMidtrans'])->name('pesanan.midtrans.verify');
+Route::get('/pesanan/history', [PesananController::class, 'history'])->name('pesanan.history');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -43,11 +51,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/Verifikasi/update-status', [AdminController::class, 'updateStatusVerifikasi'])->name('admin.verifikasi.update');
 });
 
-
-Route::middleware(['auth', 'role:pengguna'])->group(function () {
-    Route::get('/pesanan/create', [PesananController::class, 'create'])->name('pesanan.create');
-    Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
-});
 
 Route::get('/dashboard', function () {
     $user = Auth::user();

@@ -108,7 +108,7 @@
                 @forelse($pesanan as $row)
                   <tr class="hover:bg-slate-50/70 transition">
                     <td class="px-5 py-3.5 font-semibold text-slate-800">{{ $row->kode_order }}</td>
-                    <td class="px-5 py-3.5 text-slate-600">{{ $row->user->name ?? '-' }}</td>
+                    <td class="px-5 py-3.5 text-slate-600">{{ $row->nama_pemesan ?? '-' }}</td>
                     <td class="px-5 py-3.5 text-slate-600">{{ $row->jenisKertas->nama_kertas ?? '-' }} ({{ $row->jumlah_lembar }} lbr)</td>
                     <td class="px-5 py-3.5">
                       <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold 
