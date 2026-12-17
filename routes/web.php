@@ -7,15 +7,16 @@ use App\Http\Controllers\PemasukkanController;
 use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
-use App\Models\Pesanan;
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
     if (Auth::check()) {
-        if (Auth::user()->role === 'admin') {
-            return redirect()->route('admin.dashboard');
+        if (Auth::user()->role === 'superadmin') {
+            return redirect()->route('superadmin.dashboard');
         }
-        return redirect()->route('dashboard');
+        if (Auth::user()->role === 'admin') {
+            return redirect()->route('admin.verifikasi');
+        }
     }
     return redirect()->route('pesanan.history');
 });
@@ -34,42 +35,43 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
-    Route::get('/admin/KelolaPesanan', [AdminController::class, 'KelolaPesanan'])->name('admin.kelola-pesanan');
-    Route::get('/admin/Verifikasi', [AdminController::class, 'Verifikasi'])->name('admin.verifikasi');
-    Route::get('/admin/KelolaUser', [AdminController::class, 'KelolaUser'])->name('admin.kelola-user');
-    Route::get('/admin/Pemasukkan', [PemasukkanController::class, 'Pemasukkan'])->name('admin.pemasukkan');
-    Route::get('/admin/Pengeluaran', [PengeluaranController::class, 'Pengeluaran'])->name('admin.pengeluaran');
-    Route::post('/admin/Pengeluaran', [PengeluaranController::class, 'store'])->name('admin.pengeluaran.store');
-    Route::get('/admin/Laporan', [LaporanController::class, 'index'])->name('admin.laporan');
-    Route::get('/admin/Laporan/cetak', [LaporanController::class, 'cetak'])->name('admin.laporan.cetak');
-    Route::get('/admin/Profile', [ProfileController::class,'index'])->name('admin.profile');
-    // Route::post('/admin/Profile', [ProfileController::class,'edit'])->name('admin.profile');
-    Route::get('/admin/Laporan/export-excel', [LaporanController::class, 'exportExcel'])->name('admin.laporan.excel');
-    Route::post('/admin/KelolaUser/update-status', [AdminController::class, 'updateStatusUser'])->name('admin.kelola-user.update-status');
-    Route::post('/admin/Verifikasi/update-status', [AdminController::class, 'updateStatusVerifikasi'])->name('admin.verifikasi.update');
+// Rute khusus SuperAdmin
+Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin')->name('superadmin.')->group(function () {
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+    Route::get('/KelolaPesanan', [AdminController::class, 'KelolaPesanan'])->name('kelola-pesanan');
+    Route::post('/KelolaPesanan/verifikasi', [AdminController::class, 'updateStatusVerifikasi'])->name('kelola-pesanan.verifikasi');
+    Route::get('/KelolaUser', [AdminController::class, 'KelolaUser'])->name('kelola-user');
+    Route::post('/KelolaUser', [AdminController::class, 'storeUser'])->name('kelola-user.store');
+    Route::post('/KelolaUser/update-status', [AdminController::class, 'updateStatusUser'])->name('kelola-user.update-status');
+    Route::get('/Pemasukkan', [PemasukkanController::class, 'Pemasukkan'])->name('pemasukkan');
+    Route::get('/Pengeluaran', [PengeluaranController::class, 'Pengeluaran'])->name('pengeluaran');
+    Route::post('/Pengeluaran', [PengeluaranController::class, 'store'])->name('pengeluaran.store');
+    Route::get('/Laporan', [LaporanController::class, 'index'])->name('laporan');
+    Route::get('/Laporan/cetak', [LaporanController::class, 'cetak'])->name('laporan.cetak');
+    Route::get('/Laporan/export-excel', [LaporanController::class, 'exportExcel'])->name('laporan.excel');
+    Route::get('/Profile', [ProfileController::class, 'index'])->name('profile');
 });
 
+// Rute khusus Admin (Verifikasi Cash & Catat Pesanan Manual)
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/Verifikasi', [AdminController::class, 'Verifikasi'])->name('verifikasi');
+    Route::post('/Verifikasi/update-status', [AdminController::class, 'updateStatusVerifikasi'])->name('verifikasi.update');
+    Route::get('/CatatPesanan', [AdminController::class, 'createManualOrder'])->name('catat-pesanan');
+    Route::post('/CatatPesanan', [AdminController::class, 'storeManualOrder'])->name('catat-pesanan.store');
+    Route::get('/Profile', [ProfileController::class, 'index'])->name('profile');
+});
 
 Route::get('/dashboard', function () {
     $user = Auth::user();
-    
-    // Jika admin mengakses /dashboard, redirect ke dashboard admin
+
+    if ($user->role === 'superadmin') {
+        return redirect()->route('superadmin.dashboard');
+    }
     if ($user->role === 'admin') {
-        return redirect()->route('admin.dashboard');
+        return redirect()->route('admin.verifikasi');
     }
 
-    $userId = $user->id_user;
-
-    // Ambil daftar pesanan milik user ini
-    $pesanan = Pesanan::where('id_user', $userId)->latest()->get();
-
-    // Hitung jumlah pesanan yang disetujui / selesai
-    $jumlah_selesai = $pesanan->whereIn('status', ['disetujui', 'selesai'])->count();
-
-    return view('dashboard', compact('pesanan', 'jumlah_selesai'));
-})->middleware(['auth', 'verified'])->name('dashboard');
+    return redirect()->route('pesanan.history');
+})->middleware(['auth'])->name('dashboard');
 
 require __DIR__.'/auth.php';
-

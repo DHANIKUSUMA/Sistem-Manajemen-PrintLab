@@ -135,7 +135,7 @@
             <span class="text-xs text-slate-400 hidden sm:inline">* Wajib diisi semua</span>
           </div>
 
-          <form action="{{ route('admin.pengeluaran.store') }}" method="POST" class="p-5 sm:p-6 space-y-5">
+          <form action="{{ route('superadmin.pengeluaran.store') }}" method="POST" class="p-5 sm:p-6 space-y-5">
             @csrf
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">

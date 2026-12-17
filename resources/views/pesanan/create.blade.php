@@ -130,11 +130,11 @@
           <div class="space-y-2.5">
             <label class="flex items-center gap-2.5 border-[1.5px] border-slate-200 rounded-xl px-4 py-3 cursor-pointer transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
               <input type="radio" name="metode_pembayaran" value="cash" checked onchange="toggleBukti()" class="accent-brand-600 w-4 h-4">
-              <span class="text-sm font-medium text-slate-800">Cash (Perlu Persetujuan Admin)</span>
+              <span class="text-sm font-medium text-slate-800">Cash (Tunggu Persetujuan Admin)</span>
             </label>
             <label class="flex items-center gap-2.5 border-[1.5px] border-slate-200 rounded-xl px-4 py-3 cursor-pointer transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
               <input type="radio" name="metode_pembayaran" value="cashless" onchange="toggleBukti()" class="accent-brand-600 w-4 h-4">
-              <span class="text-sm font-medium text-slate-800">Cashless (Midtrans - Otomatis Disetujui)</span>
+              <span class="text-sm font-medium text-slate-800">Cashless (QRIS - VA)</span>
             </label>
           </div>
         </div>

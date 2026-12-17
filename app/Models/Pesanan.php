@@ -14,6 +14,7 @@ class Pesanan extends Model
 
     protected $fillable = [
         'id_user',
+        'id_admin',
         'guest_token',
         'nama_pemesan',
         'id_jenis_kertas',
@@ -30,6 +31,12 @@ class Pesanan extends Model
     public function user()
     {
         return $this->belongsTo(User::class, 'id_user', 'id_user');
+    }
+
+    // Relasi: Pesanan diverifikasi/dicatat oleh satu admin
+    public function admin()
+    {
+        return $this->belongsTo(User::class, 'id_admin', 'id_user');
     }
 
     // Relasi: Pesanan memiliki satu jenis kertas

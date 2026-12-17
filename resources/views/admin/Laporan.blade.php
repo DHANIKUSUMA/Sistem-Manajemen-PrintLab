@@ -46,7 +46,7 @@
           <div class="flex items-center gap-2">
             <!-- Tombol Export Excel -->
             <a 
-              href="{{ route('admin.laporan.excel', request()->query()) }}" 
+              href="{{ route('superadmin.laporan.excel', request()->query()) }}" 
               class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm shadow-emerald-600/20 hover:shadow-md transition text-sm">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
               <span>Export Excel</span>
@@ -54,7 +54,7 @@
 
             <!-- Tombol Cetak Laporan -->
             <a 
-              href="{{ route('admin.laporan.cetak', request()->query()) }}" 
+              href="{{ route('superadmin.laporan.cetak', request()->query()) }}" 
               target="_blank"
               class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-700 hover:text-brand-600 hover:border-brand-200 hover:bg-brand-50/50 font-semibold px-4 py-2.5 rounded-xl shadow-sm transition text-sm">
               <i data-lucide="printer" class="w-4 h-4"></i>
@@ -80,30 +80,30 @@
           <!-- Quick Preset Buttons -->
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Preset:</span>
-            <a href="{{ route('admin.laporan', ['periode' => 'hari_ini', 'tipe' => $tipe]) }}" 
+            <a href="{{ route('superadmin.laporan', ['periode' => 'hari_ini', 'tipe' => $tipe]) }}" 
                class="px-3 py-1.5 rounded-xl text-xs font-semibold transition {{ $periode === 'hari_ini' ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30' : 'bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-600' }}">
               Hari Ini
             </a>
-            <a href="{{ route('admin.laporan', ['periode' => '7_hari', 'tipe' => $tipe]) }}" 
+            <a href="{{ route('superadmin.laporan', ['periode' => '7_hari', 'tipe' => $tipe]) }}" 
                class="px-3 py-1.5 rounded-xl text-xs font-semibold transition {{ $periode === '7_hari' ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30' : 'bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-600' }}">
               7 Hari Terakhir
             </a>
-            <a href="{{ route('admin.laporan', ['periode' => 'bulan_ini', 'tipe' => $tipe]) }}" 
+            <a href="{{ route('superadmin.laporan', ['periode' => 'bulan_ini', 'tipe' => $tipe]) }}" 
                class="px-3 py-1.5 rounded-xl text-xs font-semibold transition {{ $periode === 'bulan_ini' ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30' : 'bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-600' }}">
               Bulan Ini
             </a>
-            <a href="{{ route('admin.laporan', ['periode' => 'tahun_ini', 'tipe' => $tipe]) }}" 
+            <a href="{{ route('superadmin.laporan', ['periode' => 'tahun_ini', 'tipe' => $tipe]) }}" 
                class="px-3 py-1.5 rounded-xl text-xs font-semibold transition {{ $periode === 'tahun_ini' ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30' : 'bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-600' }}">
               Tahun Ini
             </a>
-            <a href="{{ route('admin.laporan', ['periode' => 'semua', 'tipe' => $tipe]) }}" 
+            <a href="{{ route('superadmin.laporan', ['periode' => 'semua', 'tipe' => $tipe]) }}" 
                class="px-3 py-1.5 rounded-xl text-xs font-semibold transition {{ $periode === 'semua' ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30' : 'bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-600' }}">
               Semua Waktu
             </a>
           </div>
 
           <!-- Date Form Inputs -->
-          <form action="{{ route('admin.laporan') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-2">
+          <form action="{{ route('superadmin.laporan') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-2">
             <div>
               <label for="start_date" class="block text-xs font-bold text-slate-600 mb-1">Tanggal Mulai</label>
               <input 
@@ -141,7 +141,7 @@
                 <span>Terapkan</span>
               </button>
               <a 
-                href="{{ route('admin.laporan') }}" 
+                href="{{ route('superadmin.laporan') }}" 
                 title="Reset Filter"
                 class="inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition">
                 <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
