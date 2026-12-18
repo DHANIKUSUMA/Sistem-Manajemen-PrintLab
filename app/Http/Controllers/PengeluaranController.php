@@ -50,6 +50,6 @@ class PengeluaranController extends Controller
             'tanggal'   => $request->tanggal,
         ]);
 
-        return redirect()->route('admin.pengeluaran')->with('success', 'Pengeluaran berhasil ditambahkan');
+        return redirect()->route('superadmin.pengeluaran')->with('success', 'Pengeluaran berhasil ditambahkan');
     }
 }

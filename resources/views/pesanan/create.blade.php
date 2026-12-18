@@ -1,37 +1,6 @@
 @include('layouts.header', ['title' => 'Buat Pesanan'])
 <body class="font-sans bg-brand-50 min-h-screen text-slate-900">
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-
-      <a href="{{ auth()->check() ? route('dashboard') : route('pesanan.create') }}" class="flex items-center gap-2.5">
-        <x-application-logo class="w-9 h-9 object-contain shrink-0" />
-        <span class="text-lg font-bold text-slate-800 tracking-tight hidden xs:inline">PrintLab</span>
-      </a>
-      
-      <div class="flex items-center gap-3">
-        @auth
-          <span class="hidden sm:inline text-sm text-slate-500">Halo, <span class="font-semibold text-slate-800">{{ Auth::user()->name }}</span></span>
-          <form action="{{ route('logout') }}" method="POST">
-              @csrf
-              <button type="submit" class="text-sm font-semibold text-slate-500 hover:text-red-600 transition px-3 py-2 rounded-lg hover:bg-red-50">
-                  Keluar
-              </button>
-          </form>
-        @else
-          <a href="{{ route('pesanan.history') }}" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition px-3 py-2 rounded-lg hover:bg-brand-50">
-              History
-          </a>
-        @endauth
-      </div>
-    </div>
-
-    <nav class="md:hidden flex border-t border-slate-100">
-      @auth
-        <a href="{{ route('dashboard') }}" class="flex-1 text-center py-3 text-sm font-semibold text-slate-500 border-b-2 border-transparent">Dashboard</a>
-      @endauth
-      <a href="{{ route('pesanan.create') }}" class="flex-1 text-center py-3 text-sm font-semibold text-brand-700 border-b-2 border-brand-600">Buat Pesanan</a>
-    </nav>
-  </header>
+  @include('layouts.navbar')
 
   <main class="max-w-xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
 

@@ -1,20 +1,8 @@
 @include('layouts.header', ['title' => 'History Print - PrintLab'])
 <body class="font-sans bg-brand-50 min-h-screen text-slate-900">
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="{{ route('pesanan.history') }}" class="flex items-center gap-2.5">
-        <x-application-logo class="w-9 h-9 object-contain shrink-0" />
-        <span class="text-lg font-bold text-slate-800 tracking-tight">PrintLab</span>
-      </a>
-    </div>
-  </header>
+  @include('layouts.navbar')
 
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-    <div class="flex items-center gap-3 mb-5">
-            <a href="{{ route('pesanan.create') }}" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
-            Buat Pesanan
-            </a>
-        </div>
     <div class="grid sm:grid-cols-2 gap-4 mb-6">
       <div class="bg-white rounded-2xl p-6 shadow-[0_4px_24px_rgba(30,60,160,0.06)]">
         <p class="text-sm text-slate-500">Pesanan Disetujui</p>

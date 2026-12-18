@@ -62,7 +62,7 @@
             <input type="email" name="email" required placeholder="Email Admin" class="text-sm px-3.5 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-600">
             <input type="password" name="password" required minlength="6" placeholder="Password (min. 6)" class="text-sm px-3.5 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-600">
             <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-lg px-4 py-2 transition">
-              + Tambah Admin
+              Tambah Admin
             </button>
           </form>
         </div>

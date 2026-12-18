@@ -134,6 +134,7 @@
       const harga = parseInt(select.options[select.selectedIndex]?.dataset?.harga) || 0;
       document.getElementById('manual_total').innerText = 'Rp' + (lembar * harga).toLocaleString('id-ID');
     }
+    lucide.createIcons();
   </script>
 </body>
 </html>
