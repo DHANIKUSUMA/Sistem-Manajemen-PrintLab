@@ -145,6 +145,7 @@ class AdminController extends Controller
         $jenisKertas = JenisKertas::all();
         $recentManual = Pesanan::with('jenisKertas')
             ->where('id_admin', Auth::id())
+            ->whereDate('updated_at', today())
             ->latest()
             ->take(10)
             ->get();
