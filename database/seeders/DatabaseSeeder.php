@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
 
         // 2. Buat Akun SuperAdmin Utama
         User::firstOrCreate(
-            ['email' => 'superadmin@gmail.com'],
+            ['email' => 'superadmin_240441100085@gmail.com'],
             [
                 'name' => 'SuperAdmin PrintLab',
                 'password' => Hash::make('password'),
@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
 
         // 3. Buat Akun Admin (Kasir / Verifikator)
         User::firstOrCreate(
-            ['email' => 'admin@gmail.com'],
+            ['email' => 'admin_240441100085@gmail.com'],
             [
                 'name' => 'Admin PrintLab',
                 'password' => Hash::make('password'),
